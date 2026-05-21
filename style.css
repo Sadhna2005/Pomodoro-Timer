@@ -1,0 +1,324 @@
+:root {
+    --theme-primary: #ff6e40;
+    --theme-glow: rgba(255, 110, 64, 0.3);
+    --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #1b1b2f 100%);
+    --glass-plate: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    overflow-x: hidden;
+}
+
+.glass-wrapper {
+    background: var(--glass-plate);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem 2rem;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    position: relative;
+    text-align: center;
+}
+
+.icon-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--glass-plate);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    color: var(--text-main);
+    border-color: var(--theme-primary);
+}
+
+.modes-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 6px;
+    border-radius: 14px;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.mode-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 10px 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mode-tab.active {
+    background: var(--text-main);
+    color: #0f0f1a;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.dial-zone {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.radial-svg {
+    transform: rotate(-90deg);
+}
+
+.track-line {
+    stroke: rgba(255, 255, 255, 0.04);
+}
+
+.fill-line {
+    stroke: var(--theme-primary);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s linear;
+    filter: drop-shadow(0 0 8px var(--theme-glow));
+}
+
+.timer-readout {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+}
+
+#countdown-text {
+    font-size: 4rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+#session-tag {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.action-dock {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-btn {
+    background: var(--theme-primary);
+    color: #ffffff;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--theme-glow);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hero-btn:active {
+    transform: scale(0.96);
+}
+
+.sub-btn {
+    background: var(--glass-plate);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 14px 24px;
+    font-size: 1rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sub-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Tasks Architecture */
+.workspace-card {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 18px;
+    padding: 1.25rem;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.workspace-card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+#task-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: var(--theme-primary);
+}
+
+#add-task-btn {
+    background: var(--text-main);
+    color: #0f0f1a;
+    border: none;
+    width: 38px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.task-list {
+    list-style: none;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.95rem;
+    animation: fadeIn 0.25s ease forwards;
+}
+
+.task-item.done span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-item input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: var(--theme-primary);
+    cursor: pointer;
+}
+
+.delete-task {
+    background: transparent;
+    border: none;
+    color: rgba(239, 68, 68, 0.6);
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.delete-task:hover {
+    color: rgba(239, 68, 68, 1);
+}
+
+/* Slide-out Settings Drawer overlay */
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.drawer.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.drawer-content {
+    background: #1b1b2f;
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 340px;
+}
+
+.drawer h3 {
+    margin-bottom: 1.5rem;
+}
+
+.setting-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.setting-field label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.setting-field input {
+    width: 70px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 6px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}

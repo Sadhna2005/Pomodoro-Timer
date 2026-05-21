@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace Pomodoro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-wrapper">
+        <!-- Settings Gear Toggle -->
+        <button id="settings-toggle-btn" class="icon-btn" title="Adjust Intervals">⚙️ Settings</button>
+
+        <!-- Mode Selectors -->
+        <div class="modes-panel">
+            <button class="mode-tab active" data-mode="work">Focus</button>
+            <button class="mode-tab" data-mode="short">Short Break</button>
+            <button class="mode-tab" data-mode="long">Long Break</button>
+        </div>
+
+        <!-- Central Timer Radial -->
+        <div class="dial-zone">
+            <svg class="radial-svg" width="320" height="320">
+                <circle class="track-line" cx="160" cy="160" r="140" stroke-width="6" fill="transparent"/>
+                <circle class="fill-line" cx="160" cy="160" r="140" stroke-width="10" fill="transparent"/>
+            </svg>
+            <div class="timer-readout">
+                <span id="countdown-text">25:00</span>
+                <span id="session-tag">Stay Focused</span>
+            </div>
+        </div>
+
+        <!-- User controls -->
+        <div class="action-dock">
+            <button id="primary-action-btn" class="hero-btn">Start</button>
+            <button id="skip-action-btn" class="sub-btn">Skip</button>
+        </div>
+
+        <!-- Embedded Micro-Task Workspace -->
+        <div class="workspace-card">
+            <h3>Current Targets</h3>
+            <div class="input-row">
+                <input type="text" id="task-input" placeholder="What are you working on right now?..." maxlength="45">
+                <button id="add-task-btn">+</button>
+            </div>
+            <ul id="task-stack" class="task-list"></ul>
+        </div>
+    </div>
+
+    <!-- Hidden Settings Modal Configuration Drawer -->
+    <div id="settings-drawer" class="drawer hidden">
+        <div class="drawer-content">
+            <h3>Configure Timers</h3>
+            <div class="setting-field">
+                <label>Focus Time (Min)</label>
+                <input type="number" id="input-work" value="25" min="1" max="60">
+            </div>
+            <div class="setting-field">
+                <label>Short Break (Min)</label>
+                <input type="number" id="input-short" value="5" min="1" max="30">
+            </div>
+            <div class="setting-field">
+                <label>Long Break (Min)</label>
+                <input type="number" id="input-long" value="15" min="1" max="45">
+            </div>
+            <button id="save-settings-btn" class="hero-btn">Apply Settings</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
